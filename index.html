@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>洗濯機の容量診断｜何kgがちょうどいい？人数と洗う頻度から診断</title>
+<meta name="description" content="洗濯機は何kgを選べばいい？大人の人数・子どもの人数・洗う頻度（毎日／2日に1回など）・毛布などの大物・乾燥まで任せるかから、1回の洗濯物の量とおすすめ容量（4.5kg〜12kg）がわかります。今の洗濯機が合っているかのチェックもできます。">
+<link rel="canonical" href="https://mini-tools-lab.github.io/washing-machine/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="洗濯機の容量診断">
+<meta property="og:title" content="洗濯機の容量診断｜何kgがちょうどいい？">
+<meta property="og:description" content="人数と洗う頻度から、1回の洗濯物の量とおすすめの洗濯機容量を診断できます。">
+<meta property="og:url" content="https://mini-tools-lab.github.io/washing-machine/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="洗濯機の容量診断">
+<meta name="twitter:description" content="洗濯機は何kgがちょうどいい？人数と洗う頻度から診断できます。">
+<style>
+:root{--bg:#eef6fb;--surface:#fdfeff;--surface2:#dceef8;--text:#17303f;--muted:#5d7a8c;--line:#c6dfef;--primary:#0369a1;--primary-dark:#075985;--primary-soft:#e0f2fe;--accent:#0e7490;--radius:18px;--shadow:0 4px 24px rgba(3,105,161,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1a24;--surface:#122836;--surface2:#1a3648;--text:#e3f0f8;--muted:#9dbccf;--line:#274a61;--primary:#38bdf8;--primary-dark:#7dd3fc;--primary-soft:#12384f;--accent:#22d3ee;--shadow:0 4px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-height:1.6}
+button,input,select{font:inherit;min-height:44px}h1,h2{font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:700;line-height:1.3;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}.hero{padding:8px 2px 18px}.hero h1{font-size:32px;font-weight:900}.hero h1 span{color:var(--primary)}.hero p{color:var(--muted);margin:8px 0 0;font-size:15px;max-width:680px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:18px}.card h2{font-size:18px;display:flex;align-items:center;gap:8px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.lead{color:var(--muted);font-size:14px;margin:8px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text)}
+.result{margin-top:16px;background:var(--primary-soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big{font-size:30px;font-weight:900;color:var(--primary-dark);line-height:1.25}
+.sub{font-size:14px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:18px}.stat span{font-size:12px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.rakuten{display:block;text-align:center;background:#bf0000;color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:14px 20px;margin:18px auto 6px;max-width:420px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}footer a{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>洗濯機の<span>容量診断</span></h1>
+<p>「7kgと10kg、どっちがちょうどいい？」人数だけでなく、どれくらいためて洗うか・毛布などの大物・乾燥まで任せるかまで入れて、1回の洗濯物の量からおすすめ容量を診断します。</p>
+</header>
+
+<section class="card">
+<h2><span class="num">1</span>人数と洗う頻度から選ぶ</h2>
+<p class="lead">いつもの洗い方に近いものを選んでください。結果はその場で変わります。</p>
+<div class="grid">
+<div><label for="adults">大人の人数</label><select id="adults"></select></div>
+<div><label for="children">子どもの人数</label><select id="children"></select></div>
+<div><label for="days">洗う頻度</label><select id="days">
+<option value="1" selected>毎日洗う</option>
+<option value="1.5">2日で3回くらい（ためるのは1.5日分）</option>
+<option value="2">2日に1回まとめて洗う</option>
+<option value="2.5">週に3回くらい（ためるのは2.5日分）</option>
+<option value="3">3日に1回まとめて洗う</option>
+</select></div>
+<div><label for="amount">洗濯物の多さ</label><select id="amount">
+<option value="light">少なめ（着替え少なめ・タオル少なめ）</option>
+<option value="normal" selected>ふつう</option>
+<option value="much">多め（スポーツ・仕事着・タオル多め）</option>
+</select></div>
+<div><label for="big">毛布・シーツなどの大物</label><select id="big">
+<option value="none" selected>家では洗わない（コインランドリーなど）</option>
+<option value="sheet">シーツ・タオルケットは洗いたい</option>
+<option value="blanket">毛布も家で洗いたい</option>
+</select></div>
+<div><label for="dry">乾燥まで任せる？</label><select id="dry">
+<option value="no" selected>干すので乾燥は使わない／たまに使う</option>
+<option value="yes">洗濯から乾燥まで毎回任せたい</option>
+</select></div>
+<div><label for="margin">将来への余裕</label><select id="margin">
+<option value="tight">今の暮らしにぴったりでよい</option>
+<option value="some" selected>少し余裕がほしい</option>
+<option value="plenty">たっぷり余裕がほしい（家族が増える予定など）</option>
+</select></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="big" id="recLabel">—</div>
+<div class="sub" id="recSub"></div>
+<div class="stats">
+<div class="stat"><span>1回の洗濯物の目安</span><b id="needKg">—</b></div>
+<div class="stat"><span>1日あたりの目安</span><b id="perDay">—</b></div>
+<div class="stat"><span>おすすめ容量の使用率</span><b id="fillPct">—</b></div>
+<div class="stat"><span>乾燥容量の目安（乾燥まで任せる場合）</span><b id="dryKg">—</b></div>
+</div>
+<p class="note" id="recNote"></p>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="num">2</span>今の洗濯機をチェック</h2>
+<p class="lead">手持ちの容量と、上の人数・頻度の条件で「ちょうどいいか」を判定します。</p>
+<div class="grid">
+<div><label for="ownSize">今の洗濯機の洗濯容量</label><select id="ownSize">
+<option value="4.5">4.5kg</option>
+<option value="5">5kg</option>
+<option value="6">6kg</option>
+<option value="7" selected>7kg</option>
+<option value="8">8kg</option>
+<option value="9">9kg</option>
+<option value="10">10kg</option>
+<option value="11">11kg</option>
+<option value="12">12kg</option>
+</select></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="big" id="checkLabel">—</div>
+<div class="sub" id="checkSub"></div>
+</div>
+<p class="note">※ 1人が1日に出す洗濯物は約1.5kgが目安とされています（子どもは約1kgで計算）。容量表示は洗濯できる衣類の重さの上限で、詰め込みすぎると汚れ落ちや脱水に影響します。乾燥容量は洗濯容量より小さい機種がほとんどなので、乾燥まで任せる場合は乾燥容量の表示も確認してください。置き場所（防水パン・蛇口の高さ・搬入経路）の確認もお忘れなく。詳しくは<a href="guide.html">解説ページ</a>へ。</p>
+<a class="rakuten" href="https://hb.afl.rakuten.co.jp/hgc/5b2a2590.dd8af6da.5b2a2592.4e1c44ad/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%E6%B4%97%E6%BF%AF%E6%A9%9F%2F&amp;link_type=text&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener">楽天で洗濯機を見る</a>
+</section>
+<footer>はなlabの小さなWebツール｜<a href="guide.html">洗濯機の容量の選び方（解説）</a></footer>
+</div>
+<script>
+// CALC LOGIC START
+const SIZES=[
+ {kg:4.5,label:"4.5kg",house:"1人暮らしで毎日〜2日に1回洗う暮らしに"},
+ {kg:5,label:"5kg",house:"1人暮らしの定番サイズ"},
+ {kg:6,label:"6kg",house:"1〜2人暮らし・ためて洗う1人暮らしに"},
+ {kg:7,label:"7kg",house:"2人暮らしの定番サイズ"},
+ {kg:8,label:"8kg",house:"2〜3人暮らし・大物も洗いたい家庭に"},
+ {kg:9,label:"9kg",house:"3人前後の家族・まとめ洗いが多い家庭に"},
+ {kg:10,label:"10kg",house:"3〜4人家族の標準サイズ"},
+ {kg:11,label:"11kg",house:"4人家族でまとめ洗い・乾燥まで任せたい家庭に"},
+ {kg:12,label:"12kg",house:"4人以上・洗濯物が多い家庭の大きめサイズ"}
+];
+const AMOUNT={light:0.8,normal:1.0,much:1.25};
+const BIG_FLOOR={none:0,sheet:7,blanket:8};
+const MARGIN={tight:0.9,some:0.85,plenty:0.7}; // 余裕の持ち方＝許容する最大使用率
+const DRY_RATIO=0.55; // 乾燥容量は洗濯容量の約55%が目安
+function clamp(v,lo,hi){v=Number(v);if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v));}
+function calcNeed(adults,children,days,amount){
+  adults=clamp(Math.round(adults),1,8);
+  children=clamp(Math.round(children),0,6);
+  days=clamp(days,1,3);
+  const factor=AMOUNT[amount]!==undefined?AMOUNT[amount]:1.0;
+  const perDay=(adults*1.5+children*1.0)*factor;
+  const need=perDay*days;
+  return {adults,children,days,perDay,need};
+}
+function recommend(need,margin,big,dry){
+  need=clamp(need,0.1,60);
+  const maxFill=MARGIN[margin]!==undefined?MARGIN[margin]:0.85;
+  const floor=BIG_FLOOR[big]!==undefined?BIG_FLOOR[big]:0;
+  let idx=SIZES.findIndex(s=>s.kg>=floor&&need<=s.kg*maxFill+1e-9&&(!dry||need<=s.kg*DRY_RATIO+1e-9));
+  let batches=1;
+  if(idx<0){
+    idx=SIZES.length-1;
+    const perBatch=Math.min(SIZES[idx].kg*maxFill,dry?SIZES[idx].kg*DRY_RATIO:Infinity);
+    batches=Math.ceil(need/perBatch);
+  }
+  const size=SIZES[idx];
+  return {size,sizeIndex:idx,need,maxFill,floor,batches,
+    fill:need/size.kg,dryCapacity:Math.round(size.kg*DRY_RATIO*2)/2,
+    smaller:idx>0?SIZES[idx-1]:null,larger:idx<SIZES.length-1?SIZES[idx+1]:null};
+}
+function checkSize(kg,need){
+  kg=clamp(kg,1,20);need=clamp(need,0.1,60);
+  const fill=need/kg;
+  let verdict;
+  if(fill>1)verdict="short";
+  else if(fill>0.85)verdict="tight";
+  else if(fill>=0.35)verdict="just";
+  else verdict="large";
+  const batches=fill>0.85?Math.ceil(need/(kg*0.85)):1;
+  return {kg,need,fill,verdict,batches,comfyKg:Math.round(kg*0.85*2)/2,
+    dryCapacity:Math.round(kg*DRY_RATIO*2)/2};
+}
+function fmtKg(v){return (Math.round(v*10)/10).toString().replace(/\.0$/,"");}
+// CALC LOGIC END
+
+const $=id=>document.getElementById(id);
+for(let i=1;i<=6;i++)$("adults").insertAdjacentHTML("beforeend",`<option value="${i}"${i===2?" selected":""}>${i}人</option>`);
+for(let i=0;i<=4;i++)$("children").insertAdjacentHTML("beforeend",`<option value="${i}">${i}人</option>`);
+function update(){
+  const n=calcNeed($("adults").value,$("children").value,parseFloat($("days").value),$("amount").value);
+  const dry=$("dry").value==="yes";
+  const r=recommend(n.need,$("margin").value,$("big").value,dry);
+  $("recLabel").textContent="おすすめは "+r.size.label;
+  $("recSub").textContent=r.size.house+"。1回に洗う量は約"+fmtKg(n.need)+"kgの見込みです。"+
+    (r.batches>1?"この量だと最大の12kgでも"+r.batches+"回に分けて洗う計算になります。洗う頻度を上げるか、ためる日数を減らすと収まりやすくなります。":"");
+  $("needKg").textContent="約"+fmtKg(n.need)+"kg";
+  $("perDay").textContent="約"+fmtKg(n.perDay)+"kg";
+  $("fillPct").textContent="約"+Math.round(r.fill*100)+"%";
+  $("dryKg").textContent="約"+fmtKg(r.dryCapacity)+"kg以上";
+  let note="容量いっぱいに詰めると汚れ落ちや脱水が弱くなるため、ふだんの量が容量の8割前後に収まるサイズが扱いやすい目安です。";
+  if(r.floor>0)note+="大物を家で洗う条件から、最低でも"+r.floor+"kg以上を候補にしています（洗える大物の種類は機種ごとに違うので仕様確認を）。";
+  if(dry)note+="乾燥容量は洗濯容量の約55%が目安のため、乾燥まで任せる条件では1回分が乾燥容量に収まるサイズを選んでいます。実際の乾燥容量は機種の表示で確認してください。";
+  if(r.smaller)note+="1サイズ下の"+r.smaller.label+"だと使用率は約"+Math.round(n.need/r.smaller.kg*100)+"%になります。";
+  if(r.larger)note+="迷ったら1サイズ上の"+r.larger.label+"も候補です（使用率約"+Math.round(n.need/r.larger.kg*100)+"%）。置き場所と搬入経路が通るかもあわせて確認してください。";
+  $("recNote").textContent=note;
+  const c=checkSize(parseFloat($("ownSize").value),n.need);
+  const labels={just:"ちょうどいい容量です",tight:"ギリギリの容量です",short:"今の洗い方には足りません",large:"少し大きめの容量です"};
+  $("checkLabel").textContent=labels[c.verdict];
+  $("checkSub").textContent="1回の約"+fmtKg(n.need)+"kgは、"+fmtKg(c.kg)+"kgの約"+Math.round(c.fill*100)+"%です。"+
+    "無理なく洗える目安は約"+fmtKg(c.comfyKg)+"kgまで、乾燥容量の目安は約"+fmtKg(c.dryCapacity)+"kgです。"+
+    (c.batches>1?"今の条件なら"+c.batches+"回に分けて洗うか、洗う頻度を上げると収まります。":"");
+}
+document.querySelectorAll("select").forEach(s=>s.addEventListener("change",update));
+update();
+</script>
+</body>
+</html>
